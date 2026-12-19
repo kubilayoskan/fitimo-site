@@ -1,6 +1,6 @@
 // Fitimo admin panel — sign-in and data loading (D-197: passphrase + authenticator app, no e-mail).
-// The page holds no secret. The session token lives in memory only (never in localStorage or a cookie), so closing
-// or reloading the tab signs you out.
+// The page holds no secret. The session token is kept in this browser's localStorage (D-235, owner's choice): a reload
+// or a closed tab keeps you signed in on this device until "Çıkış" or 30 days without use. The page runs no foreign script.
 (function () {
   'use strict';
   // Never run inside another site's frame (clickjacking).
@@ -8,9 +8,11 @@
 
   const CFG = window.FITIMO_ADMIN || {};
   const API = CFG.url + '/functions/v1/admin-api';
-  const IDLE_MS = 15 * 60 * 1000;
+  const KEY = 'fitimo.admin.session';
+  const keep = (v) => { try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch { /* private mode: memory only */ } };
+  const kept = () => { try { const v = localStorage.getItem(KEY) || ''; return /^[A-Za-z0-9_-]{20,100}$/.test(v) ? v : ''; } catch { return ''; } };
   const $ = (id) => document.getElementById(id);
-  let session = '', setupToken = '', days = 30, idleTimer = 0, fbTimer = 0, usersLoaded = false, uQuery = '', uOffset = 0, cfLoaded = false, prLoaded = false;
+  let session = '', setupToken = '', days = 30, fbTimer = 0, usersLoaded = false, uQuery = '', uOffset = 0, cfLoaded = false, prLoaded = false;
   const pr = { q: '', filter: 'user', offset: 0 };
   const toast = (t, bad) => window.FitimoUI.toast(t, bad);
 
@@ -47,19 +49,19 @@
 
   function signOut(text) {
     if (session) api({ action: 'logout' }).catch(() => {});
-    session = ''; clearTimeout(idleTimer); clearInterval(fbTimer);
+    session = ''; keep(''); clearInterval(fbTimer);
     for (const id of ['alerts', 'vMonth', 'vSettings', 'vKpis', 'vCards', 'vTop', 'fbList', 'kpis', 'revenue', 'ret', 'funnels', 'money', 'usage', 'crash', 'issues', 'services', 'servicesCards', 'accounts', 'accountsCards', 'events', 'dims', 'checks', 'audit']) $(id).replaceChildren();
     window.FitimoUsers.clear(); window.FitimoManage.clear(); window.FitimoPanel.reset(); usersLoaded = cfLoaded = prLoaded = false; pr.q = ''; pr.filter = 'user'; pr.offset = 0; goTo('home');
     show('fLogin'); msg(text);
   }
-  function touch() { clearTimeout(idleTimer); if (session) idleTimer = setTimeout(() => signOut('15 dakika işlem yapılmadığı için çıkış yapıldı.'), IDLE_MS); }
+  function touch() { /* no idle sign-out since D-235 */ }
 
   async function load() {
     touch();
     const r = await api({ action: 'overview', days });
     if (r.status === 200) { if ($('panel').hidden) goTo('home'); $('login').hidden = true; $('panel').hidden = false; msg(''); window.FitimoPanel.render(r.data, (d) => { days = d; load(); }); loadVision(); startFeedback(); return; }
     if (r.status === 429) { $('gen').textContent = 'Çok sık yenilendi; birkaç dakika sonra yeniden dene.'; return; }
-    if (r.status === 503) { $('gen').textContent = 'Veri şu an alınamadı; biraz sonra yeniden dene.'; if ($('panel').hidden) signOut('Veri şu an alınamadı.'); return; }
+    if (r.status === 503) { $('gen').textContent = 'Veri şu an alınamadı; biraz sonra yeniden dene.'; if ($('panel').hidden) { show('fLogin'); msg('Veri şu an alınamadı. Sayfayı biraz sonra yenile.'); } return; }
     signOut('Oturum sona erdi. Yeniden gir.');
   }
 
@@ -99,7 +101,7 @@
   submit('fLogin', async () => {
     const r = await api({ action: 'login', passphrase: $('pass').value, code: $('code').value.trim() });
     $('pass').value = ''; $('code').value = '';
-    if (r.status === 200 && r.data.session) { session = r.data.session; return load(); }
+    if (r.status === 200 && r.data.session) { session = r.data.session; keep(session); return load(); }
     msg(r.status === 429 ? LOCKED : r.status === 401 ? 'Parola ya da kod yanlış.' : 'Giriş şu an yapılamıyor. Biraz sonra yeniden dene.');
     $('pass').focus();
   });
@@ -110,7 +112,7 @@
     if (p1.length < 10) return msg('Parola en az 10 karakter olmalı.');
     const r = await api({ action: 'setup-finish', setupToken, passphrase: p1, code: $('setupCode').value.trim() });
     if (r.status === 200 && r.data.session) {
-      session = r.data.session; setupToken = ''; $('qr').removeAttribute('src'); $('secret').textContent = ''; $('fSetup').reset();
+      session = r.data.session; keep(session); setupToken = ''; $('qr').removeAttribute('src'); $('secret').textContent = ''; $('fSetup').reset();
       return load();
     }
     $('setupCode').value = '';
@@ -175,7 +177,6 @@
 
   $('logout').addEventListener('click', () => signOut(''));
   $('reload').addEventListener('click', () => { load(); if (usersLoaded) loadUsers(); if (cfLoaded) loadConfig(); if (prLoaded) loadProducts(); });
-  for (const e of ['click', 'keydown', 'scroll']) window.addEventListener(e, touch, { passive: true });
 
   if (CFG.sample) $('sample').hidden = false;
   if (!CFG.url) { $('login').hidden = false; msg('Panel yapılandırılmamış.'); return; }
@@ -191,5 +192,9 @@
     return true;
   }
   window.addEventListener('hashchange', fromAddress);
-  if (!fromAddress()) show('fLogin');
+  if (!fromAddress()) {
+    session = kept();
+    // A kept session is tried at once; the sign-in form shows only if the server no longer knows it.
+    if (session) load().catch(() => { show('fLogin'); msg('Bağlantı kurulamadı. Sayfayı yenile.'); }); else show('fLogin');
+  }
 })();
