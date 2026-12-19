@@ -14,13 +14,28 @@
     consent_changed: 'Onay değişti', checkin_completed: 'Haftalık kontrol yapıldı', apple_health_prompt_viewed: 'Apple Sağlık teklifi görüldü', health_connected: 'Sağlık bağlandı',
     paywall_viewed: 'Abonelik ekranı görüldü', paywall_abandoned: 'Abonelik ekranı seçmeden kapatıldı', paywall_plan_selected: 'Paket seçildi', paywall_free_chosen: 'Ücretsiz devam edildi',
     purchase_started: 'Satın alma başlatıldı', trial_started: 'Deneme başladı', purchase_completed: 'Satın alma tamamlandı', purchase_failed: 'Satın alma başarısız', restore_result: 'Geri yükleme',
-    pro_gate_viewed: 'PRO kilidine dokunuldu', meal_gate_shown: 'Reklam sorusu gösterildi', meal_gate_choice: 'Reklam sorusunda seçim', ad_result: 'Reklam sonucu',
-    att_result: 'Takip izni cevabı', notif_permission: 'Bildirim izni cevabı', review_requested: 'Puan isteği gösterildi',
+    pro_gate_viewed: 'Kilitli özelliğe dokunuldu', meal_gate_shown: 'Reklam sorusu (eski sürüm)', meal_gate_choice: 'Reklam sorusunda seçim (eski sürüm)', ad_result: 'Reklam sonucu (eski sürüm)',
+    att_result: 'Takip izni cevabı (eski sürüm)', notif_permission: 'Bildirim izni cevabı', review_requested: 'Puan isteği gösterildi',
     food_logged: 'Öğün kaydedildi', water_logged: 'Su eklendi', weight_logged: 'Kilo girildi', barcode_scan_success: 'Barkod bulundu', barcode_scan_miss: 'Barkod bulunamadı',
     photo_analysis_started: 'Fotoğraf analizi başladı', photo_analysis_completed: 'Fotoğraf analizi bitti', photo_analysis_corrected: 'Fotoğraf sonucu düzeltildi',
     tour_step: 'Tur adımı', tour_skipped: 'Tur atlandı', tour_done: 'Tur bitti',
   };
   const VAL = { true: 'Evet', false: 'Hayır', annual: 'Yıllık', monthly: 'Aylık', weekly: 'Haftalık', free: 'Ücretsiz', earned: 'İzlendi', closed: 'Kapatıldı', unavailable: 'Reklam gelmedi', google: 'Google', apple: 'Apple', email: 'E-posta kodu' };
+  // Etiketler (özellik, değer) çiftine göre: aynı kelime farklı özelliklerde farklı anlama gelebilir. Bilinmeyen değer olduğu gibi gösterilir.
+  const PLACE = { onboarding: 'Tanışma sonu', lapsed: 'Aboneliği biten', profile: 'Profil', photo: 'Fotoğraftan öğün', photoMeal: 'Fotoğraftan öğün', voice: 'Sesle ekleme', fasting: 'Aralıklı oruç', mealPlan: 'Öğün planı', nutrients: 'Besin ayrıntıları', report: 'Rapor', watchKcal: 'Saatten yakılan kalori', whatCanIEat: 'Ne yiyebilirim', checkinDetail: 'Haftalık kontrol ayrıntısı' };
+  // Tanışma adımları: sıra uygulamadaki akışla aynı (mobile/src/features/onboarding/flow.ts); COND = herkese gösterilmeyen adımlar.
+  const STEP = { welcome: 'Karşılama', goal: 'Ana hedef', sex: 'Cinsiyet', name: 'İsim', 'mascot.hello': 'Maskot: merhaba', birthDate: 'Doğum tarihi', pregnancy: 'Hamilelik / emzirme', conditions: 'Sağlık durumu', height: 'Boy', activity: 'Aktiflik', exercise: 'Egzersiz günü', weight: 'Kilo', 'edu.sustainable': 'Bilgi: sürdürülebilir kilo', goalWeight: 'Hedef kilo', event: 'Motive eden etkinlik', eventDate: 'Etkinlik tarihi', timeframe: 'Hedefe ulaşma süresi', 'mascot.target': 'Maskot: hedef', pace: 'İlerleme hızı', goalReason: 'Neden istiyor', commitment: 'Söz verme', pastExperience: 'Kilo verme deneyimi', medication: 'Kilo verme ilacı', difficulties: 'Zorluklar', 'mascot.support': 'Maskot: destek', feelings: 'Başlarken hisler', 'mascot.feelings': 'Maskot: hisler', weeklyLogGoal: 'Haftalık kayıt hedefi', diet: 'Beslenme tarzı', eatsPork: 'Domuz eti', allergies: 'Alerji / intolerans', 'mascot.diet': 'Maskot: beslenme', weekendsHarder: 'Hafta sonu zorluğu', flexibleDays: 'Esnek günler', eatingTrigger: 'Aç değilken yeme nedeni', 'mascot.notAlone': 'Maskot: yalnız değilsin', loggingMoment: 'Kayıt zamanı', weighIn: 'Tartı ritmi', workSchedule: 'Çalışma düzeni', 'mascot.thanks': 'Maskot: teşekkür', planLoading: 'Plan hazırlanıyor', safetyGate: 'Güvenlik uyarısı', planResult: 'Plan sonucu', paywall: 'Abonelik ekranı', notify: 'Hatırlatma izni', health: 'Sağlık verisi bağlantısı', whatsNext: 'Bundan sonra', account: 'Hesap' };
+  const STEP_ORDER = Object.keys(STEP);
+  const COND = { pregnancy: 1, 'edu.sustainable': 1, goalWeight: 1, event: 1, eventDate: 1, timeframe: 1, 'mascot.target': 1, pace: 1, eatsPork: 1, flexibleDays: 1, safetyGate: 1 };
+  const LAB = {
+    method: { search: 'Arama', recent: 'Son yenenler', barcode: 'Barkod', photo: 'Fotoğraf', recipe: 'Tarif', manual: 'Elle giriş', quick: 'Hızlı kalori', voice: 'Ses', label: 'Etiket okuma' },
+    meal: { breakfast: 'Kahvaltı', lunch: 'Öğle', dinner: 'Akşam', snack: 'Ara öğün' },
+    placement: PLACE, feature: PLACE, stepId: STEP, lastStepId: STEP,
+    step: { welcome: 'Karşılama', day: 'Gün özeti', add: 'Öğün ekleme', meals: 'Öğünler', water: 'Su', recipes: 'Tarifler', progress: 'İlerleme', profile: 'Profil', done: 'Bitiş' },
+    reason: { failed: 'Başarısız', unavailable: 'Satın alma kullanılamıyor' },
+    source: { manual: 'Elle' },
+  };
+  const lab = (key, value) => (LAB[key] && LAB[key][value]) || VAL[value] || value;
   const METRICS = { active: 'Aktif kurulum', new: 'Yeni kurulum', events: 'Olay' };
   const RC = { active_trials: 'Süren deneme', active_subscriptions: 'Süren abonelik', mrr: 'Aylık yinelenen gelir', revenue: 'Gelir (son 28 gün)', new_customers: 'Yeni müşteri (son 28 gün)', active_users: 'Aktif kullanıcı (son 28 gün)' };
   const CONNECT = { 'not-connected': 'Bağlı değil: anahtar henüz girilmedi.', 'key-refused': 'Anahtar kabul edilmedi; yenisi gerekiyor.', unreachable: 'Servise şu an ulaşılamadı.', error: 'Servis hata döndürdü.' };
@@ -30,10 +45,10 @@
     host.replaceChildren(...Object.entries(opts).map(([k, label]) => { const b = el('button', null, label); b.type = 'button'; b.setAttribute('aria-pressed', String(k === String(cur))); b.onclick = () => on(k); return b; }));
   }
   function kpi(host, label, value, note) { const c = el('div', 'card kpi'); c.append(el('div', 'v', value), el('div', 'l', label)); if (note) c.append(el('div', 'n', note)); host.append(c); }
-  function rows(card, items, total, unit) {
+  function rows(card, items, total, unit, limit) {
     if (!items.length) { card.append(el('div', 'empty', 'Bu dönemde veri yok.')); return; }
     const max = Math.max(...items.map((i) => i.v), 1);
-    for (const i of items.slice(0, 14)) {
+    for (const i of items.slice(0, limit || 14)) {
       const r = el('div', 'row'); const n = el('div', 'name', i.label); n.title = String(i.label).slice(0, 200);
       const b = el('div', 'bar'); const f = el('i'); f.style.width = (i.v / max) * 100 + '%'; b.append(f);
       r.append(n, b, el('div', 'num', (i.text || nf.format(i.v)) + (total ? ' · ' + pct(i.v, total) : '') + (unit ? ' ' + unit : ''))); card.append(r);
@@ -46,11 +61,54 @@
     if (!lines.length) { const tr = el('tr'); const td = el('td', 'empty', empty); td.colSpan = heads.length; tr.append(td); t.append(tr); }
   }
 
+  // Kayıt defteri: her işlem adı burada bir kez tanımlanır; bilinmeyen ad olduğu gibi yazılır.
+  const AUD = { overview: 'Panel açıldı', whoami: 'Giriş denemesi', login: 'Giriş', setup: 'İlk kurulum', 'feedback-reply': 'Mesaj yanıtlandı', 'feedback-done': 'Mesaj kapatıldı / açıldı', user: 'Hesap açıldı (tam adres görüldü)', grant: 'Ücretsiz Pro verildi', revoke: 'Ücretsiz Pro geri alındı', 'config-set': 'Uzaktan ayar değişti', 'product-save': 'Ürün kaydedildi', 'product-ok': 'Ürün bildirimi kapatıldı', 'product-remove': 'Ürün kaldırıldı', 'vision-settings': 'Fotoğraf analizi ayarı değişti' };
+  const AUD_VIEW = { overview: 1, whoami: 1 };
+  let auditRows = [], auditFilter = 'all';
+  function drawAudit() {
+    seg($('auFilter'), { all: 'Hepsi', acts: 'Yalnız işlemler' }, auditFilter, (k) => { auditFilter = k; drawAudit(); });
+    const shown = auditFilter === 'all' ? auditRows : auditRows.filter((a) => !AUD_VIEW[a.action]);
+    table($('audit'), [{ t: 'Zaman' }, { t: 'İşlem' }, { t: 'Sonuç' }],
+      shown.map((a) => [when(a.at), (AUD[a.action] || a.action) + (a.reason && a.reason !== 'not-admin' && a.reason !== 'wrong' ? ' · ' + a.reason : ''), a.ok ? 'Yapıldı' : 'Reddedildi' + (a.reason === 'not-admin' ? ' (yetkisiz hesap)' : a.reason === 'wrong' ? ' (yanlış parola ya da kod)' : '')]),
+      auditFilter === 'all' ? 'Kayıt yok.' : 'Son kayıtlar arasında işlem yok; yalnızca panel açılışları var.');
+    $('foot').textContent = 'Son 15 kayıt gösterilir (' + nf.format(shown.length) + ' satır). Panelden yapılan her değişiklik (yanıt, ayar, ücretsiz Pro, ürün) ve açılan her hesap buraya yazılır. Kilo, yemek ya da sağlık bilgisi panelde hiçbir yerde gösterilmez.';
+  }
+
+  // Ana sayfadaki "dikkat isteyenler" kutusu: üç ayrı yüklemeden (genel, mesajlar, fotoğraf analizi) beslenir.
+  const seen = { D: null, fbOpen: null, V: null };
+  let go = () => {};
+  function drawAlerts() {
+    const host = $('alerts'); if (!host) return; host.replaceChildren(el('h3', null, 'Dikkat isteyenler'));
+    const add = (cls, text, page, label) => { const r = el('div', 'alert ' + cls); r.append(el('i'), el('div', null, text)); if (page) { const b = el('button', 'ghost', label || 'Aç'); b.type = 'button'; b.onclick = () => go(page); r.append(b); } host.append(r); };
+    let n = 0; const D = seen.D, V = seen.V;
+    if (seen.fbOpen) { n++; add('', nf.format(seen.fbOpen) + ' yanıt bekleyen mesaj var.', 'feedback', 'Mesajlara git'); }
+    if (D) {
+      const E = D.sentry || {};
+      if (E.status === 'ok' && E.crashFree != null && E.crashFree < 0.99) { n++; add(E.crashFree < 0.97 ? 'bad' : '', 'Çökmesiz oturum oranı %' + nf.format(Math.round(E.crashFree * 1000) / 10) + ' (hedef en az %99).', 'health', 'Hatalara bak'); }
+      if (E.status === 'ok' && E.issues.length) { n++; add('', nf.format(E.issues.length) + (E.issues.length === 10 ? '+' : '') + ' açık hata türü var.', 'health', 'Hatalara bak'); }
+      if (E.status && E.status !== 'ok') { n++; add('', 'Hata takibi bağlı değil: ' + (CONNECT[E.status] || CONNECT.error), 'health'); }
+      const R = D.revenue || {};
+      if (R.status && R.status !== 'ok') { n++; add('', 'Gelir verisi gelmiyor: ' + (CONNECT[R.status] || CONNECT.error), 'revenue'); }
+      const failed = (D.stats.events.find((e) => e.name === 'purchase_failed') || {}).installs || 0;
+      if (failed) { n++; add('', nf.format(failed) + ' kurulumda satın alma başarısız oldu (son ' + D.days + ' gün).', 'revenue', 'Ayrıntı'); }
+      if (D.refused24h) { n++; add('bad', 'Son 24 saatte ' + nf.format(D.refused24h) + ' panel girişi reddedildi.', 'log', 'Kayıtlara bak'); }
+      if (D.services.reportedProducts) { n++; add('', nf.format(D.services.reportedProducts) + ' ürün hatalı diye bildirildi.', 'products', 'Ürünlere git'); }
+      const h = D.health; if (h && h.rows && (new Date(D.generated) - new Date(h.last)) / 36e5 > 24) { n++; add('', 'Uygulamadan 24 saattir hiç kayıt gelmedi.', 'health'); }
+    }
+    if (V && V.settings) {
+      const S = V.settings, M = V.month || {};
+      if (S.enabled === false) { n++; add('bad', 'Fotoğraf analizi kapalı.', 'vision', 'Ayarlara git'); }
+      else if (S.monthlyBudgetUsd > 0 && M.cost / S.monthlyBudgetUsd >= 0.8) { n++; add(M.cost >= S.monthlyBudgetUsd ? 'bad' : '', 'Fotoğraf analizi bütçesinin %' + nf.format(Math.round((M.cost / S.monthlyBudgetUsd) * 100)) + "'i harcandı.", 'vision', 'Bütçeye bak'); }
+    }
+    if (!n) add('ok', D ? 'Şu an dikkat isteyen bir şey yok.' : 'Yükleniyor…');
+  }
+
   function render(D, onWin) {
+    seen.D = D; drawAlerts();
     const W = D.stats, A = D.accounts, S = D.services, days = D.days;
     const inst = Object.fromEntries(W.events.map((e) => [e.name, e.installs]));
     const cnt = Object.fromEntries(W.events.map((e) => [e.name, e.n]));
-    const prop = (name, key) => W.props.filter((p) => p.name === name && p.key === key).map((p) => ({ label: VAL[p.value] || p.value, v: p.n })).sort((a, b) => b.v - a.v);
+    const prop = (name, key) => W.props.filter((p) => p.name === name && p.key === key).map((p) => ({ label: lab(key, p.value), v: p.n })).sort((a, b) => b.v - a.v);
     const sum = (it) => it.reduce((s, i) => s + i.v, 0);
     $('gen').textContent = 'Veri: ' + when(D.generated) + ' · son ' + days + ' gün' + (D.excluded ? ' · ' + nf.format(D.excluded) + ' test kurulumu hariç' : '');
     seg($('win'), { 7: '7 gün', 30: '30 gün', 90: '90 gün' }, days, (k) => onWin(Number(k)));
@@ -85,25 +143,26 @@
     funnel('Abonelik', [
       { label: 'Abonelik ekranı görüldü', v: inst.paywall_viewed || 0 }, { label: 'Paket seçildi', v: inst.paywall_plan_selected || 0 },
       { label: 'Satın alma başlatıldı', v: inst.purchase_started || 0 }, { label: 'Deneme / satın alma', v: W.kpi.paid || 0 },
-    ], 'Ücretsiz devam eden: ' + nf.format(inst.paywall_free_chosen || 0) + ' · seçmeden kapatan: ' + nf.format(inst.paywall_abandoned || 0) + ' · başarısız satın alma: ' + nf.format(inst.purchase_failed || 0) + ' kurulum');
+    ], (inst.paywall_free_chosen ? 'Ücretsiz devam eden: ' + nf.format(inst.paywall_free_chosen) + ' · ' : '') + 'Seçmeden kapatan: ' + nf.format(inst.paywall_abandoned || 0) + ' · başarısız satın alma: ' + nf.format(inst.purchase_failed || 0) + ' kurulum');
     funnel('Uygulama turu', [{ label: 'Tur başladı', v: inst.tour_step || 0 }, { label: 'Tur bitti', v: inst.tour_done || 0 }, { label: 'Tur atlandı', v: inst.tour_skipped || 0 }]);
 
     const brk = (host, title, name, key, note) => { const c = card(host, title); const it = prop(name, key); rows(c, it, sum(it)); if (note) c.append(el('div', 'note', note)); };
     const mo = $('money'); mo.replaceChildren();
-    brk(mo, 'Hangi PRO kilidine dokunuluyor', 'pro_gate_viewed', 'feature', 'En çok istenen ücretli özellikler.');
+    brk(mo, 'Hangi kilitli özelliğe dokunuluyor', 'pro_gate_viewed', 'feature', 'En çok istenen ücretli özellikler.');
     brk(mo, 'Seçilen paket', 'paywall_plan_selected', 'plan');
     brk(mo, 'Abonelik ekranı nereden açıldı', 'paywall_viewed', 'placement');
     brk(mo, 'Deneme hangi paketle başladı', 'trial_started', 'plan');
     brk(mo, 'Satın alma neden başarısız', 'purchase_failed', 'reason');
-    brk(mo, 'Öğün reklamı sonucu', 'ad_result', 'result');
-    brk(mo, 'Reklam sorusunda seçim', 'meal_gate_choice', 'choice');
     brk(mo, 'Bildirim izni verildi mi', 'notif_permission', 'granted');
-    brk(mo, 'Reklam takibi izni verildi mi', 'att_result', 'granted');
 
     const us = $('usage'); us.replaceChildren();
     brk(us, 'Öğün nasıl ekleniyor', 'food_logged', 'method');
     brk(us, 'Hangi öğün', 'food_logged', 'meal');
-    brk(us, 'Tanışma: görülen adımlar', 'onboarding_step_viewed', 'stepId', 'Sayılar yukarıdan aşağı düşüyorsa kayıp o adımdadır.');
+    { const c = card(us, 'Tanışma: adım adım'); c.classList.add('wide');
+      const raw = W.props.filter((p) => p.name === 'onboarding_step_viewed' && p.key === 'stepId'), pos = (id) => { const i = STEP_ORDER.indexOf(id); return i < 0 ? 999 : i; };
+      const it = raw.map((p) => ({ label: (STEP[p.value] || p.value) + (COND[p.value] ? ' *' : ''), v: p.installs != null ? p.installs : p.n, o: pos(p.value) })).sort((a, b) => a.o - b.o);
+      const box = el('div', 'cols'); c.append(box); rows(box, it, Math.max(0, ...it.map((i) => i.v)), null, 80);
+      { const nt = el('div', 'note'); nt.textContent = 'Adımlar uygulamadaki sırayla; sayı, o adımı gören kurulum sayısıdır, yüzde en çok görülen adıma göredir. * işaretli adımlar herkese gösterilmez (örneğin yalnızca kilo vermek isteyenlere), bu yüzden düşük olmaları kayıp demek değildir. Kaybı, işaretsiz iki adım arasındaki düşüşten okuyun.'; c.append(nt); } }
     brk(us, 'Tanışma: bırakılan adım', 'onboarding_abandoned', 'lastStepId');
     brk(us, 'Tur: görülen adımlar', 'tour_step', 'step');
     brk(us, 'Tur: atlanan adım', 'tour_skipped', 'step');
@@ -164,9 +223,7 @@
     check(E.status === 'ok' ? (E.crashFree == null || E.crashFree >= 0.99 ? 'ok' : E.crashFree >= 0.97 ? 'wa' : 'ba') : 'wa', 'Çökme', E.status === 'ok' ? (E.crashFree == null ? 'oturum verisi yok' : 'çökmesiz oturum %' + nf.format(Math.round(E.crashFree * 1000) / 10)) : CONNECT[E.status] || CONNECT.error);
     check(D.refused24h ? 'wa' : 'ok', 'Reddedilen panel girişi (24 saat)', nf.format(D.refused24h || 0));
 
-    table($('audit'), [{ t: 'Zaman' }, { t: 'İşlem' }, { t: 'Sonuç' }],
-      (D.audit || []).map((a) => [when(a.at), a.action === 'overview' ? 'Panel açıldı' : a.action === 'whoami' ? 'Giriş denemesi' : a.action === 'feedback-reply' ? 'Mesaj yanıtlandı' : a.action === 'feedback-done' ? 'Mesaj kapatıldı / açıldı' : a.action, a.ok ? 'İzin verildi' : 'Reddedildi' + (a.reason === 'not-admin' ? ' (yetkisiz hesap)' : '')]), 'Kayıt yok.');
-    $('foot').textContent = 'Panel, istek ve önerilere verdiğin yanıtlar dışında hiçbir veriyi değiştirmez. Sayılar toplamdır: kişi, kilo, yemek ya da sağlık bilgisi gösterilmez.';
+    auditRows = D.audit || []; drawAudit();
   }
 
   function drawDaily(daily) {
@@ -196,23 +253,35 @@
   // ── İstek ve öneriler (D-207) ── every text is written with textContent; drafts survive the 30-second refresh.
   const KIND = { idea: 'Öneri', bug: 'Hata', other: 'Diğer' };
   const drafts = {};
-  let fbFilter = 'open', fbLast = '';
+  let fbData = { items: [] }; const F0 = () => fbData;
+  let fbFilter = 'open', fbKind = 'all', fbLang = '', fbQ = '', fbLast = '', fbWired = false;
   function renderFeedback(F, on, force) {
-    const key = JSON.stringify(F) + fbFilter;
+    const key = JSON.stringify(F) + fbFilter + '|' + fbKind + '|' + fbLang + '|' + fbQ;
     if (!force && key === fbLast) return;
     fbLast = key;
     const items = F.items || [], open = items.filter((i) => !i.done);
-    const pill = $('fbOpen'); pill.hidden = !open.length; pill.textContent = nf.format(F.open != null ? F.open : open.length) + ' yeni';
-    seg($('fbFilter'), { open: 'Bekleyenler', all: 'Hepsi' }, fbFilter, (k) => { fbFilter = k; renderFeedback(F, on, true); });
+    const pill = $('fbOpen'); pill.hidden = !open.length; pill.textContent = nf.format(F.open != null ? F.open : open.length);
+    seen.fbOpen = F.open != null ? F.open : open.length; drawAlerts();
+    seg($('fbFilter'), { open: 'Bekleyenler', answered: 'Yanıtlananlar', all: 'Hepsi' }, fbFilter, (k) => { fbFilter = k; renderFeedback(F, on, true); });
+    seg($('fbKind'), { all: 'Her tür', idea: 'Öneri', bug: 'Hata', other: 'Diğer' }, fbKind, (k) => { fbKind = k; renderFeedback(F, on, true); });
+    const langs = [...new Set(items.map((i) => i.locale).filter(Boolean))].sort(), ls = $('fbLang');
+    if (fbLang && !langs.includes(fbLang)) fbLang = '';
+    ls.hidden = langs.length < 2;
+    ls.replaceChildren(...[['', 'Her dil']].concat(langs.map((l) => [l, l])).map(([v, t]) => { const o = el('option', null, t); o.value = v; return o; })); ls.value = fbLang;
+    if (!fbWired) { fbWired = true; ls.onchange = () => { fbLang = ls.value; renderFeedback(F0(), on, true); }; $('fbQ').addEventListener('input', () => { fbQ = $('fbQ').value.trim().toLocaleLowerCase('tr-TR'); renderFeedback(F0(), on, true); }); }
+    fbData = F;
     $('fbInfo').textContent = 'Liste 30 saniyede bir kendiliğinden yenilenir · ' + when(new Date().toISOString());
     const focused = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.fb : null;
     const host = $('fbList'); host.replaceChildren();
-    const shown = fbFilter === 'open' ? open : items;
-    if (!shown.length) { const c = el('div', 'card fb'); c.append(el('div', 'empty', fbFilter === 'open' ? 'Bekleyen mesaj yok.' : 'Henüz mesaj yok.')); host.append(c); return; }
+    const narrowed = fbKind !== 'all' || fbLang || fbQ;
+    const shown = (fbFilter === 'open' ? open : fbFilter === 'answered' ? items.filter((i) => i.reply) : items).filter((i) => (fbKind === 'all' || i.kind === fbKind) && (!fbLang || i.locale === fbLang)
+      && (!fbQ || [i.message, i.reply, i.app_version].some((t) => t && String(t).toLocaleLowerCase('tr-TR').includes(fbQ))));
+    $('fbCount').textContent = nf.format(shown.length) + ' mesaj' + (narrowed ? ' (süzülmüş)' : '');
+    if (!shown.length) { const c = el('div', 'card fb'); c.append(el('div', 'empty', narrowed ? 'Bu süzgeçlere uyan mesaj yok.' : fbFilter === 'open' ? 'Bekleyen mesaj yok.' : fbFilter === 'answered' ? 'Yanıtlanmış mesaj yok.' : 'Henüz mesaj yok.')); host.append(c); return; }
     for (const i of shown) {
       const c = el('div', 'card fb'), meta = el('div', 'meta');
       meta.append(el('span', 'tag' + (i.done ? '' : ' new'), i.done ? (i.reply ? 'Yanıtlandı' : 'Kapatıldı') : 'Yeni'), el('span', 'tag', KIND[i.kind] || i.kind), el('span', null, when(i.created_at)),
-        el('span', null, [i.pro == null ? null : i.pro ? 'PRO' : 'Ücretsiz', i.locale, i.platform === 'ios' ? 'iOS' : i.platform === 'android' ? 'Android' : null, i.app_version ? 'sürüm ' + i.app_version : null].filter(Boolean).join(' · ')));
+        el('span', null, [i.pro == null ? null : i.pro ? 'Abone' : 'Abone değil', i.locale, i.platform === 'ios' ? 'iOS' : i.platform === 'android' ? 'Android' : null, i.app_version ? 'sürüm ' + i.app_version : null].filter(Boolean).join(' · ')));
       const body = el('div', 'text'); body.textContent = String(i.message); // full text, not the 200-character cut of el()
       c.append(meta, body);
       if (i.reply) { const a = el('div', 'answer'); a.append(el('small', null, 'Yanıtın · ' + when(i.replied_at) + (i.seen_at ? ' · kullanıcı gördü' : ' · henüz görülmedi'))); a.append(document.createTextNode(String(i.reply))); c.append(a); }
@@ -227,5 +296,53 @@
     }
   }
 
-  window.FitimoPanel = { render, renderFeedback };
+  // D-224: photo analysis spend. Dollars are what Anthropic bills (list prices × the tokens it reported).
+  const usd = (v) => '$' + (Number(v) || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: Number(v) < 1 ? 4 : 2 });
+  function renderVision(V, on) {
+    seen.V = V; drawAlerts();
+    const S = V.settings || {}, M = V.month || {}, K = V.kpi || {};
+    const m = $('vMonth'); m.replaceChildren();
+    const used = S.monthlyBudgetUsd > 0 ? Math.round((M.cost / S.monthlyBudgetUsd) * 100) : 0;
+    kpi(m, 'Bu ay harcanan', usd(M.cost), 'bütçenin %' + nf.format(used) + "'i · bütçe " + usd(S.monthlyBudgetUsd));
+    kpi(m, 'Kalan bütçe', usd(M.budgetLeft), 'bitince analiz ay sonuna kadar durur');
+    kpi(m, 'Ay sonu tahmini', usd(M.forecast), 'bugüne kadarki hızla');
+    kpi(m, 'Bu ay kullanan', nf.format(M.users || 0), nf.format(M.paidCalls || 0) + ' ücretli analiz');
+    kpi(m, 'Analiz başına', usd(M.paidCalls ? M.cost / M.paidCalls : 0), 'bu ay ortalama');
+    kpi(m, 'Kullanıcı başına', usd(M.users ? M.cost / M.users : 0), 'bu ay ortalama');
+
+    const s = $('vSettings'); s.replaceChildren(el('h3', null, 'Ayarlar'));
+    const field = (label, input, hint) => { const w = el('label', 'field'); w.append(el('span', null, label), input); if (hint) w.append(el('small', null, hint)); return w; };
+    const onOff = document.createElement('input'); onOff.type = 'checkbox'; onOff.checked = !!S.enabled;
+    const lim = document.createElement('input'); lim.type = 'number'; lim.min = '0'; lim.max = '100'; lim.step = '1'; lim.value = String(S.dailyLimit ?? 10);
+    const bud = document.createElement('input'); bud.type = 'number'; bud.min = '0'; bud.max = '10000'; bud.step = '1'; bud.value = String(S.monthlyBudgetUsd ?? 20);
+    const save = el('button', 'send', 'Kaydet'); save.type = 'button';
+    const st = el('small', 'sub', S.updatedAt ? 'Son değişiklik: ' + when(S.updatedAt) : '');
+    save.onclick = () => { save.disabled = true; on.save({ enabled: onOff.checked, dailyLimit: Number(lim.value), monthlyBudgetUsd: Number(bud.value) }).finally(() => { save.disabled = false; }); };
+    s.append(field('Fotoğraf analizi açık', onOff, 'Kapalıyken kimse analiz yaptıramaz; uygulama "şu an kullanılamıyor" der.'),
+      field('Kişi başı günlük sınır', lim, 'Bir kullanıcının bir günde yaptırabileceği analiz sayısı.'),
+      field('Aylık bütçe (USD)', bud, 'Bu ayki harcama buna ulaşınca analiz ay sonuna kadar durur.'), save, st);
+
+    const k = $('vKpis'); k.replaceChildren();
+    const paid = (K.ok || 0) + (K.empty || 0) + (K.failed || 0);
+    kpi(k, 'Dönemde harcanan', usd(K.cost), 'son ' + V.days + ' gün');
+    kpi(k, 'Ücretli analiz', nf.format(paid), nf.format(K.ok || 0) + ' başarılı · ' + nf.format(K.empty || 0) + ' boş · ' + nf.format(K.failed || 0) + ' hata');
+    kpi(k, 'Kullanan kişi', nf.format(K.users || 0), paid && K.users ? 'kişi başı ' + nf.format(Math.round((paid / K.users) * 10) / 10) + ' analiz' : '');
+    kpi(k, 'Ücretsiz tekrar', nf.format(K.cached || 0), 'aynı fotoğraf, modele gidilmedi');
+    kpi(k, 'Engellenen', nf.format((K.limit || 0) + (K.budget || 0) + (K.off || 0)), nf.format(K.limit || 0) + ' günlük sınır · ' + nf.format(K.budget || 0) + ' bütçe · ' + nf.format(K.off || 0) + ' kapalı');
+    kpi(k, 'Ortalama süre', K.avgMs ? nf.format(Math.round(K.avgMs / 100) / 10) + ' sn' : '–', nf.format(K.inputTokens || 0) + ' giriş · ' + nf.format(K.outputTokens || 0) + ' çıkış jetonu');
+
+    const c = $('vCards'); c.replaceChildren();
+    const daily = card(c, 'Günlük harcama');
+    rows(daily, (V.daily || []).slice().reverse().filter((d) => d.calls || d.cached).map((d) => ({ label: new Date(d.day).toLocaleDateString('tr-TR'), v: Number(d.cost), text: usd(d.cost) + ' · ' + nf.format(d.calls) + ' analiz · ' + nf.format(d.users) + ' kişi' })));
+    const spread = card(c, 'Kişi başına analiz sayısı');
+    rows(spread, (V.spread || []).map((b) => ({ label: b.bucket + ' analiz', v: b.users, text: nf.format(b.users) + ' kişi · ' + usd(b.cost) })));
+    const models = card(c, 'Model');
+    rows(models, (V.models || []).map((x) => ({ label: x.model, v: x.calls, text: nf.format(x.calls) + ' çağrı · ' + usd(x.cost) })));
+
+    table($('vTop'), [{ t: 'Kullanıcı' }, { t: 'E-posta' }, { t: 'Analiz', r: 1 }, { t: 'Tekrar', r: 1 }, { t: 'Sınıra takıldı', r: 1 }, { t: 'Harcama', r: 1 }, { t: 'Son kullanım' }],
+      (V.top || []).map((u) => [u.id, u.email || '–', nf.format(u.paid), nf.format(u.cached), nf.format(u.limited), usd(u.cost), when(u.last)]), 'Bu dönemde fotoğraf analizi yapılmadı.');
+    $('vNote').textContent = 'Harcama, Anthropic\'in bildirdiği jeton sayıları ile liste fiyatından hesaplanır; faturayla birkaç sent farkı olabilir. Fotoğraflar saklanmaz.';
+  }
+
+  window.FitimoPanel = { render, renderFeedback, renderVision, onGo: (fn) => { go = fn; }, reset: () => { seen.D = seen.V = seen.fbOpen = null; } };
 })();

@@ -10,7 +10,25 @@
   const API = CFG.url + '/functions/v1/admin-api';
   const IDLE_MS = 15 * 60 * 1000;
   const $ = (id) => document.getElementById(id);
-  let session = '', setupToken = '', days = 30, idleTimer = 0, fbTimer = 0;
+  let session = '', setupToken = '', days = 30, idleTimer = 0, fbTimer = 0, usersLoaded = false, uQuery = '', uOffset = 0, cfLoaded = false, prLoaded = false;
+  const pr = { q: '', filter: 'user', offset: 0 };
+  const toast = (t, bad) => window.FitimoUI.toast(t, bad);
+
+  // Pages live in memory only (no address-bar routing: a reload signs you out anyway, and the fragment is reserved
+  // for the one-time set-up link).
+  const PAGES = { home: 'Ana sayfa', users: 'Kullanıcılar', revenue: 'Gelir ve abonelik', funnels: 'Huniler ve kullanım', feedback: 'İstek ve öneriler', settings: 'Uzaktan ayarlar', products: 'Ürünler ve barkodlar', vision: 'Fotoğraf analizi', health: 'Sağlık durumu', log: 'Kayıt defteri' };
+  const NO_PERIOD = { users: 1, feedback: 1, log: 1, settings: 1, products: 1 };
+  function goTo(page) {
+    if (!PAGES[page]) page = 'home';
+    for (const sec of document.querySelectorAll('section[data-page]')) sec.hidden = sec.dataset.page !== page;
+    for (const b of document.querySelectorAll('#nav button[data-go]')) { if (b.dataset.go === page) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
+    $('pageTitle').textContent = PAGES[page]; $('win').hidden = !!NO_PERIOD[page]; $('gen').hidden = !!NO_PERIOD[page]; $('nav').classList.remove('open');
+    if (page === 'users' && session && !usersLoaded) loadUsers();
+    if (page === 'settings' && session && !cfLoaded) loadConfig();
+    if (page === 'products' && session && !prLoaded) loadProducts();
+    window.FitimoUI.closeDrawer();
+    window.scrollTo(0, 0);
+  }
 
   const msg = (t) => { $('msg').textContent = t || ''; };
   const show = (form) => {
@@ -30,7 +48,8 @@
   function signOut(text) {
     if (session) api({ action: 'logout' }).catch(() => {});
     session = ''; clearTimeout(idleTimer); clearInterval(fbTimer);
-    for (const id of ['fbList', 'kpis', 'revenue', 'ret', 'funnels', 'money', 'usage', 'crash', 'issues', 'services', 'servicesCards', 'accounts', 'accountsCards', 'events', 'dims', 'checks', 'audit']) $(id).replaceChildren();
+    for (const id of ['alerts', 'vMonth', 'vSettings', 'vKpis', 'vCards', 'vTop', 'fbList', 'kpis', 'revenue', 'ret', 'funnels', 'money', 'usage', 'crash', 'issues', 'services', 'servicesCards', 'accounts', 'accountsCards', 'events', 'dims', 'checks', 'audit']) $(id).replaceChildren();
+    window.FitimoUsers.clear(); window.FitimoManage.clear(); window.FitimoPanel.reset(); usersLoaded = cfLoaded = prLoaded = false; pr.q = ''; pr.filter = 'user'; pr.offset = 0; goTo('home');
     show('fLogin'); msg(text);
   }
   function touch() { clearTimeout(idleTimer); if (session) idleTimer = setTimeout(() => signOut('15 dakika işlem yapılmadığı için çıkış yapıldı.'), IDLE_MS); }
@@ -38,10 +57,17 @@
   async function load() {
     touch();
     const r = await api({ action: 'overview', days });
-    if (r.status === 200) { $('login').hidden = true; $('panel').hidden = false; msg(''); window.FitimoPanel.render(r.data, (d) => { days = d; load(); }); startFeedback(); return; }
+    if (r.status === 200) { if ($('panel').hidden) goTo('home'); $('login').hidden = true; $('panel').hidden = false; msg(''); window.FitimoPanel.render(r.data, (d) => { days = d; load(); }); loadVision(); startFeedback(); return; }
     if (r.status === 429) { $('gen').textContent = 'Çok sık yenilendi; birkaç dakika sonra yeniden dene.'; return; }
     if (r.status === 503) { $('gen').textContent = 'Veri şu an alınamadı; biraz sonra yeniden dene.'; if ($('panel').hidden) signOut('Veri şu an alınamadı.'); return; }
     signOut('Oturum sona erdi. Yeniden gir.');
+  }
+
+  // Photo analysis spend (D-224): loaded with the panel; the settings form saves and reloads.
+  const vActions = { save: (patch) => api({ action: 'vision-settings', ...patch }).then((r) => { toast(r.status === 200 ? 'Kaydedildi.' : 'Kaydedilemedi.', r.status !== 200); return loadVision(); }) };
+  async function loadVision() {
+    if (!session) return;
+    try { const r = await api({ action: 'vision', days }); $('vOff').hidden = r.status === 200; if (r.status === 200) window.FitimoPanel.renderVision(r.data, vActions); } catch { /* next reload */ }
   }
 
   // Requests and suggestions (D-207): loaded with the panel, then every 30 seconds while the tab is in front.
@@ -99,10 +125,59 @@
     $('secret').textContent = String(r.data.secret).replace(/(.{4})/g, '$1 ').trim();
   }
 
+  // Accounts (D-229). One request per page or search; opening a card is the only audited read.
+  const uActions = {
+    open: (id) => openUser(id),
+    page: (offset) => { uOffset = offset; loadUsers(); },
+    grant: (id, d, note) => api({ action: 'grant', id, days: d, note }).then((r) => { toast(r.status === 200 ? 'Ücretsiz Pro verildi.' : 'Verilemedi: ' + (window.FitimoUsers.WHY[r.data.error] || 'yeniden dene') + '.', r.status !== 200); return openUser(id).then(loadUsers); }),
+    revoke: (id) => api({ action: 'revoke', id }).then((r) => { toast(r.status === 200 ? 'Ücretsiz Pro geri alındı.' : 'Geri alınamadı: ' + (window.FitimoUsers.WHY[r.data.error] || 'yeniden dene') + '.', r.status !== 200); return openUser(id).then(loadUsers); }),
+  };
+  async function loadUsers() {
+    if (!session) return; touch();
+    try {
+      const r = await api({ action: 'users', q: uQuery, offset: uOffset });
+      if (r.status === 200) { usersLoaded = true; window.FitimoUsers.renderList({ ...r.data, q: uQuery }, uActions); }
+      else if (r.status === 401) signOut('Oturum sona erdi. Yeniden gir.');
+      else $('uInfo').textContent = r.status === 429 ? 'Çok sık yenilendi; birkaç dakika sonra yeniden dene.' : 'Hesaplar şu an alınamadı.';
+    } catch { $('uInfo').textContent = 'Bağlantı kurulamadı.'; }
+  }
+  async function openUser(id) {
+    if (!session) return;
+    try {
+      const r = await api({ action: 'user', id });
+      if (r.status === 200) window.FitimoUsers.renderCard(r.data, uActions);
+      else if (r.status === 401) signOut('Oturum sona erdi. Yeniden gir.');
+      else $('uInfo').textContent = r.status === 404 ? 'Bu hesap artık yok.' : 'Hesap şu an açılamadı.';
+    } catch { $('uInfo').textContent = 'Bağlantı kurulamadı.'; }
+  }
+  // Remote settings and shared products (D-230). Loaded when the page is first opened; every write reloads the page's data.
+  const said = (r, okText) => { if (r.status === 401) return signOut('Oturum sona erdi. Yeniden gir.'); toast(r.status === 200 ? okText : r.status === 400 ? 'Değerler kabul edilmedi; alanları kontrol et.' : r.status === 429 ? 'Çok sık işlem yapıldı; birkaç dakika bekle.' : 'Kaydedilemedi. Yeniden dene.', r.status !== 200); };
+  const cfActions = { set: (key, value) => api({ action: 'config-set', key, value }).then((r) => { said(r, 'Ayar kaydedildi.'); return loadConfig(); }, () => { toast('Bağlantı kurulamadı.', true); return loadConfig(); }) };
+  async function loadConfig() {
+    if (!session) return; touch();
+    try { const r = await api({ action: 'config' }); if (r.status === 200) { cfLoaded = true; window.FitimoManage.renderConfig(r.data, cfActions); } else if (r.status === 401) signOut('Oturum sona erdi. Yeniden gir.'); else toast('Ayarlar şu an alınamadı.', true); } catch { toast('Bağlantı kurulamadı.', true); }
+  }
+  const prWrite = (body, okText) => api(body).then((r) => { said(r, okText); return loadProducts(); }, () => toast('Bağlantı kurulamadı.', true));
+  const prActions = {
+    filter: (f) => { pr.filter = f; pr.offset = 0; loadProducts(); }, page: (o) => { pr.offset = o; loadProducts(); },
+    save: (p) => prWrite({ action: 'product-save', ...p }, 'Ürün kaydedildi.'), ok: (gtin) => prWrite({ action: 'product-ok', gtin }, 'Bildirim kapatıldı.'), remove: (gtin) => prWrite({ action: 'product-remove', gtin }, 'Ürün kaldırıldı.'),
+  };
+  async function loadProducts() {
+    if (!session) return; touch();
+    try { const r = await api({ action: 'products', q: pr.q, filter: pr.filter, offset: pr.offset }); if (r.status === 200) { prLoaded = true; window.FitimoManage.renderProducts(r.data, prActions, pr); } else if (r.status === 401) signOut('Oturum sona erdi. Yeniden gir.'); else toast('Ürünler şu an alınamadı.', true); } catch { toast('Bağlantı kurulamadı.', true); }
+  }
+  $('prSearch').addEventListener('submit', (ev) => { ev.preventDefault(); pr.q = $('prQ').value.trim(); pr.offset = 0; loadProducts(); });
+
+  $('uSearch').addEventListener('submit', (ev) => { ev.preventDefault(); uQuery = $('uQ').value.trim(); uOffset = 0; loadUsers(); });
+  for (const b of document.querySelectorAll('#nav button[data-go]')) b.addEventListener('click', () => goTo(b.dataset.go));
+  $('menu').addEventListener('click', () => $('nav').classList.toggle('open'));
+  window.FitimoPanel.onGo(goTo);
+
   $('logout').addEventListener('click', () => signOut(''));
-  $('reload').addEventListener('click', () => load());
+  $('reload').addEventListener('click', () => { load(); if (usersLoaded) loadUsers(); if (cfLoaded) loadConfig(); if (prLoaded) loadProducts(); });
   for (const e of ['click', 'keydown', 'scroll']) window.addEventListener(e, touch, { passive: true });
 
+  if (CFG.sample) $('sample').hidden = false;
   if (!CFG.url) { $('login').hidden = false; msg('Panel yapılandırılmamış.'); return; }
   // A one-time set-up link carries its token in the fragment (never sent to the site's server). Take it into memory
   // and wipe it from the address bar and history at once.

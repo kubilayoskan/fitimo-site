@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src https://bvzlpgxiykovrxuequva.supabase.co; base-uri 'none'; form-action 'none'">
 <title>Fitimo Yönetim Paneli</title>
-<link rel="stylesheet" href="style.css?v=ae9efed4bf">
+<link rel="stylesheet" href="style.css?v=1272134f2e">
 </head>
 <body>
 <main id="login" class="narrow" hidden>
@@ -36,72 +36,148 @@
   <p class="msg" id="msg" role="alert"></p>
 </main>
 
-<main id="panel" hidden>
+<div class="sample" id="sample" hidden>ÖRNEK VERİ — bu ekrandaki sayılar ve hesaplar gerçek değil</div>
+<div id="panel" class="shell" hidden>
+<nav id="nav" aria-label="Bölümler">
+  <div class="brand"><b>F</b>Fitimo <span>Yönetim</span></div>
+  <button type="button" data-go="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span>Ana sayfa</span></button>
+  <div class="group">Kullanıcılar</div>
+  <button type="button" data-go="users"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.900 1.900 6.500 5.500"/><path d="M16 5.200a3.200 3.200 0 010 5.600M18.500 14.800c1.700.8 2.700 2.500 3 5.200"/></svg><span>Kullanıcılar</span></button>
+  <button type="button" data-go="feedback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>İstek ve öneriler</span> <span class="pill" id="fbOpen" hidden></span></button>
+  <div class="group">Gelir ve büyüme</div>
+  <button type="button" data-go="revenue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18"/><path d="M6 20v-6M11 20V8M16 20v-9M21 20V5"/></svg><span>Gelir ve abonelik</span></button>
+  <button type="button" data-go="funnels"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg><span>Huniler ve kullanım</span></button>
+  <div class="group">Yönetim</div>
+  <button type="button" data-go="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Uzaktan ayarlar</span></button>
+  <button type="button" data-go="products"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6v12M7 6v12M10 6v12M14 6v12M17 6v12M20 6v12"/></svg><span>Ürün ve barkod</span> <span class="pill" id="prOpen" hidden></span></button>
+  <button type="button" data-go="vision"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg><span>Fotoğraf analizi</span></button>
+  <div class="group">Sistem</div>
+  <button type="button" data-go="health"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg><span>Sağlık durumu</span></button>
+  <button type="button" data-go="log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/></svg><span>Kayıt defteri</span></button>
+  <div class="grow"></div>
+  <button type="button" id="logout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5"/><path d="M14 8l4 4-4 4M18 12H9"/></svg><span>Çıkış</span></button>
+</nav>
+<main>
 <header>
-  <div><h1>Fitimo Yönetim Paneli</h1><div class="sub" id="gen"></div></div>
+  <div class="title"><button type="button" class="ghost menu" id="menu" aria-label="Menü">☰</button><div><h1 id="pageTitle">Ana sayfa</h1><div class="sub" id="gen"></div></div></div>
   <div class="tools">
     <div class="seg" id="win" role="group" aria-label="Dönem"></div>
     <button type="button" class="ghost" id="reload">Yenile</button>
-    <button type="button" class="ghost" id="logout">Çıkış</button>
   </div>
 </header>
 
-<div class="grid kpis" id="kpis"></div>
+<section data-page="home">
+  <div class="card" id="alerts"></div>
+  <div class="grid kpis" id="kpis"></div>
+  <div class="card">
+    <div class="between"><h3 id="dailyTitle"></h3><div class="seg" id="metric" role="group" aria-label="Ölçü"></div></div>
+    <div class="chartwrap"><svg id="daily" viewBox="0 0 1000 240" role="img"></svg><div class="tip" id="tip"></div></div>
+  </div>
+  <h2>Geri gelme (tüm zamanlar)</h2>
+  <div class="grid kpis" id="ret"></div>
+  <div class="note">İlk açılıştan 1, 7 ve 30 gün sonra uygulamayı yeniden açan kurulumların oranı. Yalnızca o kadar gün önce gelmiş kurulumlar sayılır.</div>
+</section>
 
-<h2>İstek ve öneriler <span class="pill" id="fbOpen" hidden></span></h2>
-<div class="between"><div class="seg" id="fbFilter" role="group" aria-label="Süzgeç"></div><div class="sub" id="fbInfo"></div></div>
-<div id="fbList"></div>
+<section data-page="users" hidden>
+  <div class="between">
+    <form id="uSearch" class="search" autocomplete="off"><input id="uQ" type="search" maxlength="120" placeholder="E-posta ile ara…" aria-label="E-posta ile ara"><button type="submit" class="ghost">Ara</button></form>
+    <div class="sub" id="uInfo"></div>
+  </div>
+  <div class="card scroll"><table id="uList"></table></div>
+  <div class="between"><button type="button" class="ghost" id="uPrev">‹ Önceki</button><button type="button" class="ghost" id="uNext">Sonraki ›</button></div>
+  <div class="note">Yalnızca uygulamada giriş yapmış hesaplar listelenir. Misafir kullanıcılar kişi olarak görünmez; yemek, kilo ve sağlık verisi hiçbir yerde gösterilmez. Adresler maskelidir; bir hesabı açtığında tam adres görünür ve bu kayıt defterine yazılır.</div>
 
-<h2>Günlük seyir</h2>
-<div class="card">
-  <div class="between"><h3 id="dailyTitle"></h3><div class="seg" id="metric" role="group" aria-label="Ölçü"></div></div>
-  <div class="chartwrap"><svg id="daily" viewBox="0 0 1000 240" role="img"></svg><div class="tip" id="tip"></div></div>
-</div>
+</section>
 
-<h2>Gelir ve abonelikler</h2>
-<div class="grid kpis" id="revenue"></div>
-<div class="note" id="revenueNote"></div>
+<section data-page="revenue" hidden>
+  <div class="grid kpis" id="revenue"></div>
+  <div class="note" id="revenueNote"></div>
+  <h2>Abonelik ekranı ve izinler</h2>
+  <div class="grid cards" id="money"></div>
+</section>
 
-<h2>Geri gelme (tüm zamanlar)</h2>
-<div class="grid kpis" id="ret"></div>
-<div class="note">İlk açılıştan 1, 7 ve 30 gün sonra uygulamayı yeniden açan kurulumların oranı. Yalnızca o kadar gün önce gelmiş kurulumlar sayılır.</div>
+<section data-page="funnels" hidden>
+  <h2>Huniler</h2>
+  <div class="grid cards" id="funnels"></div>
+  <h2>Kullanım</h2>
+  <div class="grid cards" id="usage"></div>
+  <h2>Tüm olaylar</h2>
+  <div class="card scroll"><table id="events"></table></div>
+  <h2>Sürüm, dil, platform</h2>
+  <div class="grid cards" id="dims"></div>
+</section>
 
-<h2>Huniler</h2>
-<div class="grid cards" id="funnels"></div>
+<section data-page="feedback" hidden>
+  <div class="between">
+    <div class="search"><input id="fbQ" type="search" maxlength="60" placeholder="Mesajda, yanıtta ya da sürümde ara…" aria-label="Mesaj ara"></div>
+    <div class="seg" id="fbFilter" role="group" aria-label="Durum"></div>
+  </div>
+  <div class="between">
+    <div class="filters"><div class="seg" id="fbKind" role="group" aria-label="Tür"></div><select id="fbLang" aria-label="Dil" hidden></select></div>
+    <div class="sub"><span id="fbCount"></span> · <span id="fbInfo"></span></div>
+  </div>
+  <div id="fbList"></div>
+</section>
 
-<h2>Abonelik ekranı, reklam ve izinler</h2>
-<div class="grid cards" id="money"></div>
+<section data-page="settings" hidden>
+  <div class="card"><h3>Özellikler</h3><div class="sub">Değişiklik herkese aynı anda gitmez: kişi uygulamayı açtığında yeni ayarı alır, bir sonraki açışında geçerli olur. Güncelleme ya da Apple incelemesi gerekmez.</div><div id="cfSwitches"></div></div>
+  <div class="card"><h3>En düşük desteklenen sürüm</h3><div class="sub">Bundan eski sürümü kullananlar "Güncelle" ekranında kalır. Yanlış bir sayı herkesi uygulamanın dışında bırakacağı için panelden değiştirilemez; gerektiğinde yeni sürümle birlikte ayarlanır.</div><div class="sub" id="cfMinInfo"></div></div>
+  <div class="card"><h3>Kilitli ayarlar</h3><div class="sub">Bunlar bitmemiş ya da önce telefonda denenmesi gereken özelliklere ait. Bir sürümle birlikte açılır; panelden değiştirilemez.</div><div id="cfLocked"></div></div>
+</section>
 
-<h2>Kullanım</h2>
-<div class="grid cards" id="usage"></div>
+<section data-page="products" hidden>
+  <div class="grid kpis" id="prKpis"></div>
+  <div class="between">
+    <form id="prSearch" class="search" autocomplete="off"><input id="prQ" type="search" maxlength="60" placeholder="Ürün adı, marka ya da barkod…" aria-label="Ürün ara"><button type="submit" class="ghost">Ara</button></form>
+    <div class="seg" id="prFilter" role="group" aria-label="Süzgeç"></div>
+  </div>
+  <div class="card scroll"><table id="prList"></table></div>
+  <div class="between"><button type="button" class="ghost" id="prPrev">‹ Önceki</button><span class="sub" id="prInfo"></span><button type="button" class="ghost" id="prNext">Sonraki ›</button></div>
+  <h2>Bulunamayan barkodlar</h2>
+  <div class="card scroll"><table id="prMiss"></table></div>
+  <div class="note">Kullanıcıların okuttuğu ama hiçbir kaynakta bulunmayan barkodlar. "Ürünü gir" ile eklediğin ürün herkese açılır.</div>
+</section>
 
-<h2>Hatalar ve çökme</h2>
-<div class="grid kpis" id="crash"></div>
-<div class="card scroll" id="issuesCard"><table id="issues"></table></div>
+<section data-page="vision" hidden>
+  <div class="card empty" id="vOff" hidden>Fotoğraf analizi verisi şu an alınamıyor. Harcama kontrolü henüz yayına alınmadıysa bu sayfa boş kalır; analiz uygulamada eskisi gibi çalışmaya devam eder.</div>
+  <div class="grid kpis" id="vMonth"></div>
+  <div class="card stack" id="vSettings"></div>
+  <div class="grid kpis" id="vKpis"></div>
+  <div class="grid cards" id="vCards"></div>
+  <div class="card scroll"><h3>En çok harcayan kullanıcılar</h3><table id="vTop"></table></div>
+  <div class="note" id="vNote"></div>
+</section>
 
-<h2>Maliyet ve servisler</h2>
-<div class="grid kpis" id="services"></div>
-<div class="grid cards" id="servicesCards"></div>
+<section data-page="health" hidden>
+  <h2>Kontroller</h2>
+  <div class="card" id="checks"></div>
+  <h2>Hatalar ve çökme</h2>
+  <div class="grid kpis" id="crash"></div>
+  <div class="card scroll" id="issuesCard"><table id="issues"></table></div>
+  <h2>Maliyet ve servisler</h2>
+  <div class="grid kpis" id="services"></div>
+  <div class="grid cards" id="servicesCards"></div>
+  <h2>Hesaplar ve onaylar</h2>
+  <div class="grid kpis" id="accounts"></div>
+  <div class="grid cards" id="accountsCards"></div>
+</section>
 
-<h2>Hesaplar ve talepler</h2>
-<div class="grid kpis" id="accounts"></div>
-<div class="grid cards" id="accountsCards"></div>
-
-<h2>Tüm olaylar</h2>
-<div class="card scroll"><table id="events"></table></div>
-
-<h2>Sürüm, dil, platform</h2>
-<div class="grid cards" id="dims"></div>
-
-<h2>Kontroller</h2>
-<div class="card" id="checks"></div>
-
-<h2>Panele erişim kayıtları</h2>
-<div class="card scroll"><table id="audit"></table></div>
-<div class="note" id="foot"></div>
+<section data-page="log" hidden>
+  <div class="between"><div class="seg" id="auFilter" role="group" aria-label="Süzgeç"></div></div>
+  <div class="card scroll"><table id="audit"></table></div>
+  <div class="note" id="foot"></div>
+</section>
 </main>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-label="Ayrıntı"><div class="dh"><h3 id="drawerTitle"></h3><button type="button" class="ghost" id="drawerClose">Kapat</button></div><div class="db" id="drawerBody"></div></aside>
+</div>
+<dialog id="ask"><h3 id="askTitle"></h3><p id="askText"></p><div class="acts"><button type="button" class="ghost" id="askNo">Vazgeç</button><button type="button" class="send" id="askYes">Onayla</button></div></dialog>
+<div id="toasts" aria-live="polite"></div>
 <script src="config.js?v=86e3a42bd0"></script>
-<script src="render.js?v=14ad687714"></script>
-<script src="app.js?v=f43b43970a"></script>
+<script src="ui.js?v=d5cac5418a"></script>
+<script src="render.js?v=aba6f6a45b"></script>
+<script src="users.js?v=97f92d793c"></script>
+<script src="manage.js?v=05244a854b"></script>
+<script src="app.js?v=1dda296f76"></script>
 </body>
 </html>
