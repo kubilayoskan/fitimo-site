@@ -119,6 +119,7 @@ svg#daily{display:block;width:100%;height:auto}
 .badge.warn{background:var(--warnbg);color:var(--warn)}
 .badge.bad{background:var(--badbg);color:var(--bad)}
 .badge.gift{background:var(--infobg);color:var(--info)}
+.badges{display:inline-flex;flex-wrap:wrap;gap:4px}
 
 /* checks, alerts */
 .chk{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
