@@ -62,7 +62,7 @@
   }
 
   // Kayıt defteri: her işlem adı burada bir kez tanımlanır; bilinmeyen ad olduğu gibi yazılır.
-  const AUD = { overview: 'Panel açıldı', whoami: 'Giriş denemesi', login: 'Giriş', setup: 'İlk kurulum', 'feedback-reply': 'Mesaj yanıtlandı', 'feedback-done': 'Mesaj kapatıldı / açıldı', user: 'Hesap açıldı (tam adres görüldü)', grant: 'Ücretsiz Pro verildi', revoke: 'Ücretsiz Pro geri alındı', 'config-set': 'Uzaktan ayar değişti', 'product-save': 'Ürün kaydedildi', 'product-ok': 'Ürün bildirimi kapatıldı', 'product-remove': 'Ürün kaldırıldı', 'vision-settings': 'Fotoğraf analizi ayarı değişti' };
+  const AUD = { overview: 'Panel açıldı', whoami: 'Giriş denemesi', login: 'Giriş', setup: 'İlk kurulum', 'feedback-reply': 'Mesaj yanıtlandı', 'feedback-done': 'Mesaj kapatıldı / açıldı', user: 'Hesap açıldı (tam adres görüldü)', grant: 'Ücretsiz Pro verildi', revoke: 'Ücretsiz Pro geri alındı', 'config-set': 'Uzaktan ayar değişti', 'announcement-set': 'Duyuru yayınlandı', 'announcement-clear': 'Duyuru kaldırıldı', announcement: 'Duyuru sayfası açıldı', 'product-save': 'Ürün kaydedildi', 'product-ok': 'Ürün bildirimi kapatıldı', 'product-remove': 'Ürün kaldırıldı', 'vision-settings': 'Fotoğraf analizi ayarı değişti' };
   const AUD_VIEW = { overview: 1, whoami: 1 };
   let auditRows = [], auditFilter = 'all';
   function drawAudit() {

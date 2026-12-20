@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src https://bvzlpgxiykovrxuequva.supabase.co; base-uri 'none'; form-action 'none'">
 <title>Fitimo Yönetim Paneli</title>
-<link rel="stylesheet" href="style.css?v=5d5be0f726">
+<link rel="stylesheet" href="style.css?v=6f16289cc1">
 </head>
 <body>
 <main id="login" class="narrow" hidden>
@@ -49,6 +49,7 @@
   <button type="button" data-go="funnels"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg><span>Huniler ve kullanım</span></button>
   <div class="group">Yönetim</div>
   <button type="button" data-go="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Uzaktan ayarlar</span></button>
+  <button type="button" data-go="announce"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l7 4V6l-7 4z"/><path d="M18 9a4 4 0 0 1 0 6"/></svg><span>Duyurular</span></button>
   <button type="button" data-go="products"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6v12M7 6v12M10 6v12M14 6v12M17 6v12M20 6v12"/></svg><span>Ürün ve barkod</span> <span class="pill" id="prOpen" hidden></span></button>
   <button type="button" data-go="vision"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg><span>Fotoğraf analizi</span></button>
   <div class="group">Sistem</div>
@@ -125,6 +126,11 @@
   <div class="card"><h3>Kilitli ayarlar</h3><div class="sub">Bunlar bitmemiş ya da önce telefonda denenmesi gereken özelliklere ait. Bir sürümle birlikte açılır; panelden değiştirilemez.</div><div id="cfLocked"></div></div>
 </section>
 
+<section data-page="announce" hidden>
+  <div class="card"><h3>Yayındaki duyuru</h3><div class="sub">Uygulamanın ana ekranında, kapatılabilir tek bir bant olarak görünür. Bildirim göndermez ve izin istemez. Bandı gösterebilen uygulama sürümünü kullananlar görür.</div><div id="anLive"></div></div>
+  <div class="card"><h3>Yeni duyuru</h3><div class="sub">Her dile ayrı yaz. Bir telefon kendi dilindeki metni, o yoksa İngilizcesini görür; ikisi de yoksa hiçbir şey görmez. Yeşil noktalı diller yazılmış demektir.</div><div id="anForm" class="anform"></div></div>
+</section>
+
 <section data-page="products" hidden>
   <div class="grid kpis" id="prKpis"></div>
   <div class="between">
@@ -175,9 +181,10 @@
 <div id="toasts" aria-live="polite"></div>
 <script src="config.js?v=86e3a42bd0"></script>
 <script src="ui.js?v=d5cac5418a"></script>
-<script src="render.js?v=aba6f6a45b"></script>
+<script src="render.js?v=3037f21f54"></script>
 <script src="users.js?v=c55d933df7"></script>
 <script src="manage.js?v=05244a854b"></script>
-<script src="app.js?v=defa4ef14d"></script>
+<script src="announce.js?v=5e65ec9574"></script>
+<script src="app.js?v=47c6e7a271"></script>
 </body>
 </html>

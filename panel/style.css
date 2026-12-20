@@ -207,3 +207,22 @@ body:has(.sample:not([hidden])) nav{padding-bottom:48px}
   h1{font-size:19px}
 }
 @media (prefers-reduced-motion:reduce){nav,.toggle,.toggle::after{transition:none}}
+/* Announcement band (D-236) */
+.anform{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.anform textarea{resize:vertical;min-height:76px}
+.antabs{display:flex;flex-wrap:wrap;gap:6px}
+.antab{border:1px solid var(--line2);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer;color:var(--text2)}
+.antab[aria-selected=true]{background:var(--text);border-color:var(--text);color:#fff}
+.antab.on::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:6px;vertical-align:1px}
+.annband{display:flex;gap:12px;align-items:flex-start;background:#EAF7F1;border-radius:16px;padding:14px;max-width:390px;color:#16201C}
+.annic{width:32px;height:32px;border-radius:10px;background:#fff;display:grid;place-items:center;font-size:16px;flex:none}
+.anntx{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0;overflow-wrap:anywhere}
+.anntx b{font-size:15px}.anntx span{font-size:13.5px;color:#4B5A54}
+.annarrow{align-self:center;color:#2B825F;font-size:20px}.annx{color:#8A9690;font-size:18px;line-height:1}
+.angrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.anrow{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--text2)}
+.anwho.bad{color:var(--bad)}
+.anhead{display:flex;align-items:center;gap:10px;margin:12px 0}
+.anhead .note{margin:0}
+
+#anLive .facts,#anLive .acts{margin-top:14px}
